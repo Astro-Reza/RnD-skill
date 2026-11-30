@@ -1,0 +1,8 @@
+{
+  "name": "factory-reza",
+  "description": "Slash commands and skills for agentic software development: start a project from Figma, improve an existing repository, review pull requests, and hand a codebase between coding agents.",
+  "version": "0.1.0",
+  "license": "MIT",
+  "author": { "name": "Astro-Reza" },
+  "repository": "https://github.com/Astro-Reza/factory-skill"
+}

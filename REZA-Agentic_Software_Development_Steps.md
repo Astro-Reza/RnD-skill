@@ -42,11 +42,45 @@ The pipeline is the contract between agents and the codebase. It is built before
 
 
 
+**CI levels.** Each project builds its pipeline at one level: Lite, Full or Professional. Lite holds only the gates that matter most. Full adds the remaining static and test gates, the verification layer and a staging path. Professional holds every gate. The steps below and in Phase 3 describe Professional.
+
+| Gate | Lite | Full | Professional |
+| --- | --- | --- | --- |
+| `AGENTS.md` with its rules map, pointer files and a CodeGraph index | Yes | Yes | Yes |
+| Protected default branch | Yes | Yes | Yes |
+| Strict type and compiler settings | Yes | Yes | Yes |
+| Lint, including the import ban between the two main directories | Yes | Yes | Yes |
+| Unit and integration tests | Yes | Yes | Yes |
+| Secrets kept in the hosting platform, never in the repository | Yes | Yes | Yes |
+| Every correction becomes a gate | Yes | Yes | Yes |
+| Lint against comments in code, hardcoded colors, sizes or fonts outside the token files, and timers or sleeps that hide races | No | Yes | Yes |
+| Property-based tests for invariants | No | Yes | Yes |
+| PR description check for the "Gates passed" and "Invariants verified" headings | No | Yes | Yes |
+| Branch-name check in CI | No | Yes | Yes |
+| AI verification layer on every PR, advisory | No | Yes | Yes |
+| Preview deployment per PR, automatic deploy to staging, staging smoke tests | No | Yes | Yes |
+| Documented rollback path before the first production release | No | Yes | Yes |
+| Visual regression against the Figma design | No | No | Yes |
+| Hook that rejects commits on a branch the agent does not own | No | No | Yes |
+| Release readiness check before promotion | No | No | Yes |
+| Gradual production release, risky behavior behind feature flags | No | No | Yes |
+| Observability, with an owner for every alert | No | No | Yes |
+| Rehearsed rollback | No | No | Yes |
+| Incident log, each entry linked to the gate that prevents a repeat | No | No | Yes |
+
+- Record the level at the top of `AGENTS.md`.
+- A rule whose gate the level leaves out goes in the rules map as `prose only`, naming the level that adds the gate.
+- A rule that depends on a gate the level leaves out applies once that gate is added. Below Full there is no verification layer, so no verdict is posted on PRs.
+- Raising the level is a gate change. It gets its own branch and PR.
+- Lowering the level removes gates. Do it only when the user asks for it in words, and never inside a feature PR.
+
+
+
 a. Repository foundation
 
-Scaffold the structure that the architecture documents (SDD/TSD) describe: one folder per feature, the two main directories, AGENTS.md as the single source of truth, and thin pointer files for each agent (CLAUDE.md, GEMINI.md). Skills and rules live in a tool-neutral location.
+Scaffold the structure that the architecture documents (SDD/TSD) describe: one folder per feature, the two main directories, AGENTS.md as the single source of truth with a rules map (one row per rule: the mechanism that enforces it, the file that holds it and the command that checks it), and thin pointer files for each agent (CLAUDE.md, GEMINI.md). Skills and rules live in a tool-neutral location. The codebase is indexed with CodeGraph, and AGENTS.md holds two working rules for every agent: query CodeGraph before searching or reading files, and back every claim with evidence gathered in the session (command output, test result, file path and line, or reproduction).
 
-Output -> Scaffolded repository, AGENTS.md.
+Output -> Scaffolded repository, AGENTS.md with its rules map.
 
 
 
@@ -68,7 +102,7 @@ Output -> Test runner configuration, visual regression baseline taken from DESIG
 
 d. Verification layer
 
-An AI orchestrator job runs on every PR. It reads the PRD and the PR, checks that the change meets the stated goal, hunts for bugs, and checks the invariants listed in the SDD/TSD. Its findings are structured and posted on the PR. The job is advisory: a failed verdict marks it red but never blocks merge, so a missing or changed AI provider cannot stop delivery. Human review reads the verdict and sees only what the earlier layers could not catch.
+An AI orchestrator job runs on every PR. It reads the PR's stated goal, its diff and the invariants listed in the SDD/TSD, checks that the change meets the goal and nothing more, hunts for bugs that the diff shows, and checks that every invariant the change touches has a test. Its findings are structured and posted on the PR. The job is advisory: a failed verdict marks it red but never blocks merge, so a missing or changed AI provider cannot stop delivery. Human review reads the verdict and sees only what the earlier layers could not catch.
 
 Output -> Orchestrator job, invariants list.
 
@@ -120,7 +154,7 @@ Output -> Environment definitions, configuration inventory.
 
 b. Release readiness
 
-Before promotion, confirm that all gates passed, the verification layer checked the PRD goals and the invariants, visual regression is clean against the design, and no feature is half-built behind the release. The result is a checklist that the pipeline fills in, not a judgment call.
+Before promotion, confirm that all gates passed, the verification layer ran on every included PR and its verdicts were read, every touched invariant has a passing test, the release delivers the PRD flows it claims, visual regression is clean against the design, and no feature is half-built behind the release. The result is a checklist that the pipeline fills in, not a judgment call.
 
 Output -> Release readiness report generated by the pipeline.
 
