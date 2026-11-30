@@ -35,7 +35,7 @@ Agents work by recognizing patterns. Constrain them with deterministic layers fi
 6. Local threads use their own git worktree. Cloud sessions use their own isolated checkout. Never share a working directory.
 7. Commit often on your own branch. Rebase on the default branch and run every gate before opening a PR.
 8. Open a PR only when the branch holds a completed change that does at least one of these: delivers a whole feature folder or whole user-visible behavior, performs one cross-folder refactor, or adds or changes a gate. Never open a PR for partial work, work-in-progress or cosmetic edits.
-9. A PR opens only when all gates pass and the verification layer has checked the stated goal.
+9. A PR opens only when all gates pass locally. CI then runs every gate again on the PR, and the verification layer runs after the required gates pass and posts its verdict on the PR. The verdict is advisory and never blocks merge.
 10. One branch yields one PR at a time. Delete the branch after merge.
 11. The orchestrator assigns feature folder and branch before work starts and records who owns what. A sub-agent that finds a problem in a folder it does not own reports it and does not fix it.
 

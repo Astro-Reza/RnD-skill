@@ -68,7 +68,7 @@ Output -> Test runner configuration, visual regression baseline taken from DESIG
 
 d. Verification layer
 
-An AI orchestrator job runs on every PR. It reads the PRD and the PR, checks that the change meets the stated goal, hunts for bugs, and checks the invariants listed in the SDD/TSD. Its findings are structured and block merge on failure, so human review sees only what the earlier layers could not catch.
+An AI orchestrator job runs on every PR. It reads the PRD and the PR, checks that the change meets the stated goal, hunts for bugs, and checks the invariants listed in the SDD/TSD. Its findings are structured and posted on the PR. The job is advisory: a failed verdict marks it red but never blocks merge, so a missing or changed AI provider cannot stop delivery. Human review reads the verdict and sees only what the earlier layers could not catch.
 
 Output -> Orchestrator job, invariants list.
 

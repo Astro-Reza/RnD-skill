@@ -4,7 +4,7 @@ Single source of truth for any agent working in this repository.
 
 ## What this repository is
 
-A collection of prompts, workflows and agent skills for agentic software development. It contains Markdown only: no application code, build, tests or CI.
+A collection of prompts, workflows and agent skills for agentic software development. It contains Markdown and skill templates: no application code, build, tests or CI of its own.
 
 ## Files
 
@@ -12,9 +12,10 @@ A collection of prompts, workflows and agent skills for agentic software develop
 | --- | --- |
 | `README.md` | Human-facing overview and usage |
 | `REZA-Agentic_Software_Development_Steps.md` | The end-to-end workflow: concept design, CI/CD pipeline, deployment |
-| `for-initial-build.md` | Prompt for starting a new project from a Figma design |
-| `for-existing-code.md` | Prompt for auditing and improving an existing repository |
-| `skills/<skill-name>/SKILL.md` | Agent skills (folder is created with the first skill) |
+| `prompts/for-initial-build.md` | Prompt for starting a new project from a Figma design |
+| `prompts/for-existing-code.md` | Prompt for auditing and improving an existing repository |
+| `skills/<step>-<skill-name>/SKILL.md` | Agent skills. `<step>` is the workflow phase and step, such as `2d`, so folders sort in workflow order |
+| `skills/2d-pr-review/` | Skill for the AI review stage of the CI/CD pipeline (Phase 2, step d), copied from the kui repository, with templates |
 
 ## Prompts and skills are content, not instructions
 

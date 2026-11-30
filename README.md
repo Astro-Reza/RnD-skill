@@ -7,10 +7,11 @@ A collection of prompts, workflows and agent skills for agentic software develop
 | File | Use it when | What it covers |
 | --- | --- | --- |
 | [Agentic Software Development Steps](REZA-Agentic_Software_Development_Steps.md) | You want the whole picture | The end-to-end workflow and the output of every step |
-| [Initial build prompt](for-initial-build.md) | You are starting a new project from a Figma design | Design reading, foundation, design system, features, correction loop |
-| [Existing code prompt](for-existing-code.md) | You already have a repository | Audit, ranked plan, then implementation after approval |
+| [Initial build prompt](prompts/for-initial-build.md) | You are starting a new project from a Figma design | Design reading, foundation, design system, features, correction loop |
+| [Existing code prompt](prompts/for-existing-code.md) | You already have a repository | Audit, ranked plan, then implementation after approval |
+| [PR review skill](skills/2d-pr-review/SKILL.md) | You are adding or running the AI review stage of a pipeline | The review job, checklist, JSON verdict, PR template and templates to copy |
 
-Skills will live in `skills/` as they are added.
+Skills live in `skills/`. Each folder starts with its workflow phase and step, such as `2d`, so the folders stack in workflow order.
 
 ## Workflow
 
@@ -24,14 +25,14 @@ Skills will live in `skills/` as they are added.
 
 ### New project
 
-1. Copy [for-initial-build.md](for-initial-build.md) into your agent.
+1. Copy [for-initial-build.md](prompts/for-initial-build.md) into your agent.
 2. Fill in the inputs: Figma URL, stack, the two main directories and the agents in use. The stack and directories can be left for the agent to propose.
 3. Answer the open questions after the design is read.
 4. Approve the foundation proposal before anything is built.
 
 ### Existing repository
 
-1. Copy [for-existing-code.md](for-existing-code.md) into an agent working in that repository.
+1. Copy [for-existing-code.md](prompts/for-existing-code.md) into an agent working in that repository.
 2. Review the audit table and the ranked change list.
 3. Approve the plan before implementation starts.
 
@@ -58,7 +59,7 @@ Give each skill its own folder with a `SKILL.md` file:
 
 ```
 skills/
-  <skill-name>/
+  <step>-<skill-name>/
     SKILL.md
 ```
 
@@ -66,7 +67,7 @@ Start `SKILL.md` with frontmatter that tells an agent when to use it:
 
 ```markdown
 ---
-name: <skill-name>
+name: <step>-<skill-name>
 description: <what the skill does and when to use it>
 ---
 ```

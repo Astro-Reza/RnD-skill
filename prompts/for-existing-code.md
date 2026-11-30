@@ -44,7 +44,7 @@ Pull requests
    - it touches more than one feature folder as a single refactor;
    - it adds or changes a gate (lint rule, type constraint, CI check, verification property).
 10. Do not open a PR for a partial change, a work-in-progress, a single-file fix or a cosmetic edit. Keep committing on the branch until rule 9 is met, or hand the fix to the branch owner whose feature folder it touches.
-11. A PR opens only when all gates pass locally and the verification layer has checked it against the stated goal.
+11. A PR opens only when all gates pass locally. CI then runs every gate again on the PR, and the verification layer runs after the required gates pass and posts its verdict against the stated goal on the PR. The verdict is advisory and never blocks merge.
 12. One branch yields one PR at a time. After merge, delete the branch. New work starts from a fresh branch off the updated default branch.
 
 Coordination
