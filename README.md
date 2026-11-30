@@ -58,6 +58,39 @@ For a repository that already exists, start with `existing` instead of `initial`
 
 The full workflow, with the output of every step, is in [Agentic Software Development Steps](REZA-Agentic_Software_Development_Steps.md).
 
+```mermaid
+flowchart TD
+    F["Figma design"] --> I["initial skill"]
+    I --> D1
+
+    subgraph P1["1. Concept design: docs"]
+        D1["PRD"] --> D2["Structured Figma + DESIGN.md"] --> D3["SDD + TSD"]
+    end
+
+    D3 --> A["AGENTS.md + rules map"]
+
+    subgraph P2["2. Gated CI/CD pipeline"]
+        A --> B["Agent builds a feature on its own branch"]
+        B --> G1{"Static analysis gates"}
+        G1 -- pass --> G2{"Test gates"}
+        G2 -- pass --> G3{"AI review: pr-review"}
+        G3 -- pass --> M["Merge to protected main"]
+        G1 -- fail --> B
+        G2 -- fail --> B
+        G3 -- fail --> B
+    end
+
+    subgraph P3["3. Deployment"]
+        M --> S["Preview and staging + smoke tests"]
+        S --> R{"Release readiness"}
+        R -- pass --> PR["Production"]
+        R -- fail --> B
+        PR --> O["Observability, rollback, incident log"]
+    end
+
+    O -. "correction becomes a new gate" .-> A
+```
+
 | Phase | Goal | Main outputs |
 | --- | --- | --- |
 | 1. Basic concept design | Settle what the product does, how it looks and how it is built, before writing code | PRD, structured Figma file, DESIGN.md, SDD, TSD |
