@@ -1,6 +1,6 @@
 ---
 name: winning-product
-description: Analyze a competition or award-winning product from its documents and name what made it win. Grades problem fit, unique selling point, evidence, interdisciplinary integration, continuity, and scaling availability. Use when the user asks why a project won, what its USP is, how disciplines intersect in the product, or how to score a submission for future reuse and growth.
+description: Analyze a product, R&D prototype or competition submission from its documents and name what makes it strong. Grades problem fit, unique selling point, evidence, interdisciplinary integration, continuity, and scaling availability. Use when choosing what to build next, checking whether a prototype can scale, or asking why a project won and what its USP is.
 argument-hint: "[document-path-or-url] [focus: continuity|scaling|usp|intersection|full]"
 ---
 
