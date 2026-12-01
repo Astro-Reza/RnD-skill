@@ -5,24 +5,25 @@ description: List the factory-reza skills and say which one fits. Use when the u
 
 # factory-reza skills
 
-Show the user this table, then recommend exactly one skill, using the first row that matches the current working directory:
+Show the user this table, then recommend exactly one skill, using the first row that matches. Prefer the user request over the directory when they conflict.
 
-| The directory | Recommend |
+| Signal | Recommend |
 | --- | --- |
+| User asks about a competition, hackathon, award, USP, interdisciplinary join, continuity or scaling of a submission | `winning-product` |
 | Has an `AGENTS.md` with a rules map | `onboard` |
 | Holds a repository with source code | `existing` |
 | Anything else | `initial` |
 
 The skills:
 
-| Skill | Claude Code command | Use it when |
-| --- | --- | --- |
-| `initial` | `/factory-reza:initial [figma-url] [lite\|full\|professional]` | You are starting a new project from a Figma design. |
-| `existing` | `/factory-reza:existing [lite\|full\|professional] [focus area]` | You already have a repository and want an audit and a ranked plan. |
-| `pr-review` | `/factory-reza:pr-review [pr-number \| setup]` | You want a PR reviewed, or the AI review job added to CI. |
-| `handover` | `/factory-reza:handover [target-agent]` | You want another coding agent to continue the work. |
-| `onboard` | `/factory-reza:onboard [feature-folder or branch]` | You are an agent arriving in a codebase built with this workflow. |
-| `winning-product` | `/factory-reza:winning-product [document] [continuity\|scaling\|usp\|intersection\|full]` | You want to analyze why a competition product won, grade its interdisciplinary intersection, or grade its continuity and scaling path. |
-| `help` | `/factory-reza:help` | You want this list. |
+| Skill | Claude Code command | Use it when | About |
+| --- | --- | --- | --- |
+| `initial` | `/factory-reza:initial [figma-url] [lite\|full\|professional]` | You are starting a new project from a Figma design. | Collects missing inputs, then runs the initial build prompt. |
+| `existing` | `/factory-reza:existing [lite\|full\|professional] [focus area]` | You already have a repository and want an audit and a ranked plan. | Audits the repo against a CI level and waits for approval before changes. |
+| `pr-review` | `/factory-reza:pr-review [pr-number \| setup]` | You want a PR reviewed, or the AI review job added to CI. | Runs or installs the verification-layer PR review. |
+| `handover` | `/factory-reza:handover [target-agent]` | You want another coding agent to continue the work. | Makes the repo agent-portable and prints a handover brief. |
+| `onboard` | `/factory-reza:onboard [feature-folder or branch]` | You are an agent arriving in a codebase built with this workflow. | Indexes the code, maps rules to gates, and reports ownership. |
+| `winning-product` | `/factory-reza:winning-product [document] [continuity\|scaling\|usp\|intersection\|full]` | You have a hackathon, award or contest submission to stress-test before judges see it. | Scores winning points, USP, interdisciplinary intersection, continuity and scaling from the documents. |
+| `help` | `/factory-reza:help` | You want this list. | Lists the skills and recommends one. |
 
 Agents other than Claude Code invoke skills their own way. Use the skill name in the first column.
