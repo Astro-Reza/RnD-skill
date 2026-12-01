@@ -1,12 +1,26 @@
 # factory-reza
 
+Before you freeze a hackathon, award or contest pitch, run `winning-product` on the submission. It names the winning points, one falsifiable USP, and grades interdisciplinary intersection, continuity and scaling so you see what judges can verify and what survives after the event.
+
 Prompts, a workflow and agent skills for building software with coding agents. A project starts as a design in Figma and moves through concept design, a CI/CD pipeline and deployment. Agents write the code inside rules that machines enforce, and any agent can pick up the work where another left off.
 
-It also ships `winning-product`, a read-only skill that scores competition submissions for USP, interdisciplinary intersection, continuity and scaling, so hackathon and contest teams can reuse the same analysis before they pitch.
-
-It works in Claude Code as a plugin with slash commands, and in any other coding agent that reads `SKILL.md` skills.
+It works in Cursor, in Claude Code as a plugin with slash commands, and in any other coding agent that reads `SKILL.md` skills.
 
 ## Quick start
+
+### Cursor
+
+1. Clone this repository, or copy only the skill folders you need from `skills/`.
+2. Put each skill folder into `.cursor/skills/` in your project, or into `~/.cursor/skills/` for every project on this machine.
+3. Open Agent chat, type `/`, and pick a skill such as `help` or `winning-product`.
+
+```
+git clone https://github.com/Astro-Reza/factory-skill.git
+mkdir -p ~/.cursor/skills
+cp -R factory-skill/skills/winning-product ~/.cursor/skills/
+```
+
+Then invoke `/winning-product` with your submission PDF, deck or URL. Cursor also loads skills from `.agents/skills/` and, for compatibility, from `.claude/skills/`.
 
 ### Claude Code
 
@@ -45,11 +59,15 @@ Agents other than Claude Code call skills their own way, by the name in the firs
 
 Use `winning-product` when you are writing or reviewing a contest submission and need a judge-shaped critique, not a rewrite.
 
-1. Install the plugin, or copy `skills/winning-product/` into your agent.
+1. Install the skills in Cursor or Claude Code (see [Quick start](#quick-start)), or copy `skills/winning-product/` into your agent.
 2. Point the skill at your submission PDF, deck, repo or live URL.
 3. Pass a focus if you only care about one cut: `usp`, `intersection`, `continuity`, `scaling`, or `full`.
 
 ```
+# Cursor
+/winning-product ./my-submission.pdf full
+
+# Claude Code
 /factory-reza:winning-product ./my-submission.pdf full
 ```
 
