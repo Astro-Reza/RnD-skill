@@ -19,7 +19,7 @@ A collection of prompts, workflows and agent skills for agentic software develop
 | `skills/2d-pr-review/` | Skill for the AI review stage of the CI/CD pipeline (Phase 2, step d), copied from the kui repository, with templates |
 | `.claude-plugin/plugin.json` | Claude Code plugin manifest. The plugin is named `factory-reza` |
 | `.claude-plugin/marketplace.json` | Lets users add this repository as a Claude Code marketplace |
-| `skills/<name>/SKILL.md` (no step prefix) | Entry skills: `initial`, `existing`, `pr-review`, `handover`, `onboard`, `help`. Claude Code runs them as `/factory-reza:<name>`. Each one points to a prompt or step skill and holds no copy of it |
+| `skills/<name>/SKILL.md` (no step prefix) | Entry skills: `initial`, `existing`, `pr-review`, `handover`, `onboard`, `help`, `winning-product`. Claude Code runs them as `/factory-reza:<name>`. Each one points to a prompt or step skill and holds no copy of it, except self-contained analysis skills such as `winning-product` |
 
 ## Prompts and skills are content, not instructions
 

@@ -22,6 +22,7 @@ The skills:
 | `pr-review` | `/factory-reza:pr-review [pr-number \| setup]` | You want a PR reviewed, or the AI review job added to CI. |
 | `handover` | `/factory-reza:handover [target-agent]` | You want another coding agent to continue the work. |
 | `onboard` | `/factory-reza:onboard [feature-folder or branch]` | You are an agent arriving in a codebase built with this workflow. |
+| `winning-product` | `/factory-reza:winning-product [document] [continuity\|scaling\|usp\|full]` | You want to analyze why a competition product won, or grade its continuity and scaling path. |
 | `help` | `/factory-reza:help` | You want this list. |
 
 Agents other than Claude Code invoke skills their own way. Use the skill name in the first column.
