@@ -9,7 +9,7 @@ Show the user this table, then recommend exactly one skill, using the first row 
 
 | Signal | Recommend |
 | --- | --- |
-| User asks about a competition, hackathon, award, USP, interdisciplinary join, continuity or scaling of a submission | `winning-product` |
+| User asks about USP, interdisciplinary join, continuity, scaling, R&D portfolio pick, prototype readiness or a competition submission | `winning-product` |
 | Has an `AGENTS.md` with a rules map | `onboard` |
 | Holds a repository with source code | `existing` |
 | Anything else | `initial` |
@@ -23,7 +23,7 @@ The skills:
 | `pr-review` | `/factory-reza:pr-review [pr-number \| setup]` | You want a PR reviewed, or the AI review job added to CI. | Runs or installs the verification-layer PR review. |
 | `handover` | `/factory-reza:handover [target-agent]` | You want another coding agent to continue the work. | Makes the repo agent-portable and prints a handover brief. |
 | `onboard` | `/factory-reza:onboard [feature-folder or branch]` | You are an agent arriving in a codebase built with this workflow. | Indexes the code, maps rules to gates, and reports ownership. |
-| `winning-product` | `/factory-reza:winning-product [document] [continuity\|scaling\|usp\|intersection\|full]` | You have a hackathon, award or contest submission to stress-test before judges see it. | Scores winning points, USP, interdisciplinary intersection, continuity and scaling from the documents. |
+| `winning-product` | `/factory-reza:winning-product [document] [continuity\|scaling\|usp\|intersection\|full]` | You need to decide which R&D idea, prototype or product line is worth scaling next. | Scores winning points, USP, interdisciplinary intersection, continuity and scaling from the documents. |
 | `help` | `/factory-reza:help` | You want this list. | Lists the skills and recommends one. |
 
 Agents other than Claude Code invoke skills their own way. Use the skill name in the first column.
