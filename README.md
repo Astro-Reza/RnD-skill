@@ -34,6 +34,7 @@ If your agent does not support skills, paste a prompt from `prompts/` into it di
 | `onboard` | `/factory-reza:onboard [feature-folder or branch]` | An agent arrives in a codebase that follows these rules | Indexes the code with CodeGraph, maps every rule to what enforces it, runs every gate and reports what the agent owns. Changes nothing |
 | `handover` | `/factory-reza:handover [target-agent]` | You want a different agent to continue the work | Checks the repository works for any agent, adds the file the target agent reads, moves branch ownership and prints a brief to paste into the target agent |
 | `pr-review` | `/factory-reza:pr-review [pr-number \| setup]` | You want a pull request reviewed, or the review job added to CI | Runs the PR review step skill by hand, or sets up the review job in the pipeline |
+| `winning-product` | `/factory-reza:winning-product [document] [continuity\|scaling\|usp\|intersection\|full]` | You want to know why a competition product won, how disciplines intersect in it, or how strong its continuity and scaling path are | Reads the submission documents, names winning points and one USP, then grades problem fit, evidence, interdisciplinary integration, continuity and scaling availability |
 | `help` | `/factory-reza:help` | You are not sure which skill to use | Lists the skills and recommends one for the current folder |
 
 Agents other than Claude Code call skills their own way, by the name in the first column. In Claude Code the PR review step skill also loads as `/factory-reza:2d-pr-review`.
@@ -149,7 +150,7 @@ In the author's setup, Claude implements and the author reviews with Antigravity
 | [REZA-Agentic_Software_Development_Steps.md](REZA-Agentic_Software_Development_Steps.md) | The end-to-end workflow |
 | [prompts/for-initial-build.md](prompts/for-initial-build.md) | Prompt for a new project from Figma |
 | [prompts/for-existing-code.md](prompts/for-existing-code.md) | Prompt for auditing and improving an existing repository |
-| `skills/<name>/` | Entry skills, which you call by name: `initial`, `existing`, `onboard`, `handover`, `pr-review`, `help` |
+| `skills/<name>/` | Entry skills, which you call by name: `initial`, `existing`, `onboard`, `handover`, `pr-review`, `winning-product`, `help` |
 | [skills/2d-pr-review/](skills/2d-pr-review/SKILL.md) | Step skill for the AI review stage (Phase 2, step d), with templates to copy into a project |
 | `.claude-plugin/` | Claude Code plugin manifest and marketplace file |
 | [AGENTS.md](AGENTS.md) | Rules for agents that edit this repository |
