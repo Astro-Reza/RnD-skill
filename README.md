@@ -2,6 +2,8 @@
 
 Prompts, a workflow and agent skills for building software with coding agents. A project starts as a design in Figma and moves through concept design, a CI/CD pipeline and deployment. Agents write the code inside rules that machines enforce, and any agent can pick up the work where another left off.
 
+It also ships `winning-product`, a read-only skill that scores competition submissions for USP, interdisciplinary intersection, continuity and scaling, so hackathon and contest teams can reuse the same analysis before they pitch.
+
 It works in Claude Code as a plugin with slash commands, and in any other coding agent that reads `SKILL.md` skills.
 
 ## Quick start
@@ -27,17 +29,31 @@ If your agent does not support skills, paste a prompt from `prompts/` into it di
 
 ## Skills
 
-| Skill | Claude Code command | Use it when | What it does |
+| Skill | Claude Code command | Use it when | About |
 | --- | --- | --- | --- |
 | `initial` | `/factory-reza:initial [figma-url] [lite\|full\|professional]` | You are starting a new project from a Figma design | Asks for the inputs you did not give (Figma link, PRD, stack, main directories, CI level, agents), then runs the initial build prompt |
 | `existing` | `/factory-reza:existing [lite\|full\|professional] [focus area]` | You have a repository that does not follow these rules yet | Runs the existing code prompt: a read-only audit against the target CI level, a ranked plan, then changes after you approve |
 | `onboard` | `/factory-reza:onboard [feature-folder or branch]` | An agent arrives in a codebase that follows these rules | Indexes the code with CodeGraph, maps every rule to what enforces it, runs every gate and reports what the agent owns. Changes nothing |
 | `handover` | `/factory-reza:handover [target-agent]` | You want a different agent to continue the work | Checks the repository works for any agent, adds the file the target agent reads, moves branch ownership and prints a brief to paste into the target agent |
 | `pr-review` | `/factory-reza:pr-review [pr-number \| setup]` | You want a pull request reviewed, or the review job added to CI | Runs the PR review step skill by hand, or sets up the review job in the pipeline |
-| `winning-product` | `/factory-reza:winning-product [document] [continuity\|scaling\|usp\|intersection\|full]` | You want to know why a competition product won, how disciplines intersect in it, or how strong its continuity and scaling path are | Reads the submission documents, names winning points and one USP, then grades problem fit, evidence, interdisciplinary integration, continuity and scaling availability |
+| `winning-product` | `/factory-reza:winning-product [document] [continuity\|scaling\|usp\|intersection\|full]` | You have a hackathon, award or contest submission to stress-test before judges see it | Turns your paper, deck or live product into a scored report: winning points, one USP, hard vs cosmetic interdisciplinary joins, and continuity/scaling grades other teams can reuse |
 | `help` | `/factory-reza:help` | You are not sure which skill to use | Lists the skills and recommends one for the current folder |
 
 Agents other than Claude Code call skills their own way, by the name in the first column. In Claude Code the PR review step skill also loads as `/factory-reza:2d-pr-review`.
+
+### Analyze a competition product
+
+Use `winning-product` when you are writing or reviewing a contest submission and need a judge-shaped critique, not a rewrite.
+
+1. Install the plugin, or copy `skills/winning-product/` into your agent.
+2. Point the skill at your submission PDF, deck, repo or live URL.
+3. Pass a focus if you only care about one cut: `usp`, `intersection`, `continuity`, `scaling`, or `full`.
+
+```
+/factory-reza:winning-product ./my-submission.pdf full
+```
+
+The report names the winning points, states one falsifiable USP, writes the discipline join as `A × B → output`, and grades continuity and scaling so you can see what survives after the event. Reference patterns in the skill come from Shell Eco-marathon telemetry work, Orbit-Link techno-economic simulation, and TAPAK Mars EVA planning. Your product does not need to match them.
 
 ### Typical order
 
@@ -45,7 +61,7 @@ Agents other than Claude Code call skills their own way, by the name in the firs
 2. Agents build features. `pr-review` judges each pull request.
 3. When you switch agents, the current agent runs `handover` and the new agent runs `onboard`.
 
-For a repository that already exists, start with `existing` instead of `initial`. The rest is the same.
+For a repository that already exists, start with `existing` instead of `initial`. The rest is the same. For a contest submission, run `winning-product` on the documents before you freeze the pitch.
 
 ## Requirements
 
