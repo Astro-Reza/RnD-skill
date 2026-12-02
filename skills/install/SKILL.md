@@ -34,20 +34,20 @@ Normalize any GitHub URL to `owner/repo` and branch `main` unless the user names
 
 Copy one folder per skill. Each folder contains `SKILL.md`. Include step skills that entry skills depend on.
 
-| Folder | Type | Purpose |
+| Repo path | Install as | Type |
 | --- | --- | --- |
-| `install` | entry | This installer |
-| `help` | entry | Pick the next skill |
-| `initial` | entry | New project from Figma |
-| `existing` | entry | Audit an existing repo |
-| `onboard` | entry | Agent arrives in a gated codebase |
-| `handover` | entry | Switch coding agents |
-| `pr-review` | entry | PR review or CI setup |
-| `winning-product` | entry | Product / R&D scoring |
-| `frontend-review` | entry | Mathematical UI review |
-| `2d-pr-review` | step | Templates for `pr-review` |
+| `skills/install/` | `install` | entry |
+| `skills/help/` | `help` | entry |
+| `skills/onboard/` | `onboard` | entry |
+| `skills/starting-off/initial/` | `initial` | entry |
+| `skills/starting-off/existing/` | `existing` | entry |
+| `skills/starting-off/handover/` | `handover` | entry |
+| `skills/pr-reviews/pr-review/` | `pr-review` | entry |
+| `skills/pr-reviews/2d-pr-review/` | `2d-pr-review` | step |
+| `skills/product-designs/winning-product/` | `winning-product` | entry |
+| `skills/product-designs/frontend-review/` | `frontend-review` | entry |
 
-Entry skills load prompts from the repository when `prompts/` is not beside them. A light install (skills only) is valid.
+Entry skills load prompts from the repository when `prompts/` is not beside them. A light install (skills only) is valid. Always install by the **Install as** folder name so slash commands stay `initial`, `pr-review`, and so on.
 
 ## 3. Choose install mode
 
@@ -55,7 +55,7 @@ Entry skills load prompts from the repository when `prompts/` is not beside them
 | --- | --- | --- |
 | `global` | User wants skills in every project (default for Cursor) | Copy or symlink skill folders into user-level skills directory |
 | `project` | User wants skills only in the open repository | Copy or symlink into project-level skills directory |
-| `full` | User wants offline prompts and templates without raw GitHub fetch | Clone the whole repository under the project or home directory, then symlink each `skills/<name>` into the agent skills directory |
+| `full` | User wants offline prompts and templates without raw GitHub fetch | Clone the whole repository under the project or home directory, then symlink each leaf path from section 2 into the agent skills directory |
 
 Ask only if scope is missing and the user did not say “everywhere” or “this repo only”.
 
@@ -76,10 +76,10 @@ Project-level directories:
 Procedure:
 
 1. Obtain skill folders:
-   - If already in a git checkout: copy from `./skills/<name>`.
-   - Otherwise: clone shallow `git clone --depth 1 <repo-url> /tmp/factory-skill-install` or download each `skills/<name>/SKILL.md` and supporting files from raw GitHub.
-2. For `full` mode: clone into `<target>/.factory-reza/` or `~/.factory-reza/`, then symlink `<clone>/skills/<name>` → skills directory as `<name>` (not nested `factory-reza/initial`).
-3. For `global` or `project` light mode: `cp -R skills/<name> <skills-dir>/<name>` for each folder in section 2 (and `2d-pr-review/templates` when copying `2d-pr-review`).
+   - If already in a git checkout: copy each row in section 2 from **Repo path** to `<skills-dir>/<Install as>`.
+   - Otherwise: clone shallow `git clone --depth 1 <repo-url> /tmp/factory-skill-install` or download each skill folder from raw GitHub under the same paths.
+2. For `full` mode: clone into `<target>/.factory-reza/` or `~/.factory-reza/`, then symlink each leaf skill folder into the agent skills directory using **Install as** as the destination name.
+3. For `global` or `project` light mode: for each row in section 2, run `cp -R <Repo path> <skills-dir>/<Install as>`. Keep the whole `2d-pr-review` folder including `templates/`.
 4. Tell the user to enable **Sync Skills for Cloud Agents** in Cursor Settings → Agents if they use Cloud Agents with personal skills.
 
 Invoke after install: type `/` in Agent chat and choose `help` or another skill name.

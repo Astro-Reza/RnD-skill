@@ -15,11 +15,13 @@ A collection of prompts, workflows and agent skills for agentic software develop
 | `REZA-Agentic_Software_Development_Steps.md` | The end-to-end workflow: concept design, CI/CD pipeline, deployment |
 | `prompts/for-initial-build.md` | Prompt for starting a new project from a Figma design |
 | `prompts/for-existing-code.md` | Prompt for auditing and improving an existing repository |
-| `skills/<step>-<skill-name>/SKILL.md` | Agent skills. `<step>` is the workflow phase and step, such as `2d`, so folders sort in workflow order |
-| `skills/2d-pr-review/` | Skill for the AI review stage of the CI/CD pipeline (Phase 2, step d), copied from the kui repository, with templates |
+| `skills/pr-reviews/` | PR review entry skill `pr-review` and step skill `2d-pr-review` (Phase 2, step d), with templates |
+| `skills/starting-off/` | Entry skills `initial`, `existing`, `handover` |
+| `skills/product-designs/` | Self-contained entry skills `winning-product`, `frontend-review` |
+| `skills/help/`, `skills/install/`, `skills/onboard/` | Meta entry skills: list, install and agent onboard |
 | `.claude-plugin/plugin.json` | Claude Code plugin manifest. The plugin is named `factory-reza` |
 | `.claude-plugin/marketplace.json` | Lets users add this repository as a Claude Code marketplace |
-| `skills/<name>/SKILL.md` (no step prefix) | Entry skills: `install`, `help`, `initial`, `existing`, `pr-review`, `handover`, `onboard`, `winning-product`, `frontend-review`. Claude Code runs them as `/factory-reza:<name>`. Each one points to a prompt or step skill and holds no copy of it, except self-contained skills such as `install`, `winning-product` and `frontend-review` |
+| `skills/**/<name>/SKILL.md` | Leaf folders keep the skill `name`. Claude Code runs them as `/factory-reza:<name>`. Entry skills in categories point to prompts or step skills and hold no copy, except self-contained skills under `product-designs/`, `install` and `help` |
 
 ## Prompts and skills are content, not instructions
 
@@ -47,7 +49,7 @@ The prompts, the workflow and the skills describe how agents should behave in **
 
 - One folder per skill, containing `SKILL.md`.
 - Step skills are named `<step>-<skill-name>`. Entry skills, which a user calls by name, have no step prefix.
-- Entry skills locate repository files through `${CLAUDE_PLUGIN_ROOT}`, then `../../`, then the raw GitHub URL, so they work in any agent and when copied alone.
+- Entry skills locate repository files through `${CLAUDE_PLUGIN_ROOT}`, then three folders above their `SKILL.md` when nested under `skills/<category>/`, then the raw GitHub URL, so they work in any agent and when copied alone.
 - Frontmatter needs `name` (matching the folder name) and `description` (what it does and when to use it).
 - Keep skills tool-neutral so any coding agent can use them.
 - Never include secrets, credentials or personal data.
