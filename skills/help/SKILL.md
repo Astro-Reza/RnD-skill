@@ -27,7 +27,7 @@ The skills:
 | `onboard` | `/factory-reza:onboard [feature-folder or branch]` | You are an agent arriving in a codebase built with this workflow. | Indexes the code, maps rules to gates, and reports ownership. |
 | `winning-product` | `/factory-reza:winning-product [document] [continuity\|scaling\|usp\|intersection\|full]` | You need to decide which R&D idea, prototype or product line is worth scaling next. | Scores winning points, USP, interdisciplinary intersection, continuity and scaling from the documents. |
 | `frontend-review` | `/factory-reza:frontend-review [path] [layout\|type\|optical\|color\|motion\|full] [review\|apply]` | A page or component looks slightly off, or you want math-based UI polish. | Reviews spacing, radius, type, color, hit targets and motion against numeric contracts. |
-| `install` | `/factory-reza:install [repo-url] [cursor\|claude\|all] [global\|project\|full]` | You pasted the factory-skill repo link or said install this skill. | Installs skills for Cursor or Claude Code and runs verification. |
+| `install` | `/factory-reza:install [repo-url] [cursor\|claude\|all] [global\|project\|full]` | You pasted the factory-skill repo link or said install this skill. | Installs leaf skills (flat names) for Cursor or Claude Code and verifies. |
 | `help` | `/factory-reza:help` | You want this list. | Lists the skills and recommends one. |
 
 Agents other than Claude Code invoke skills their own way. Use the skill name in the first column.

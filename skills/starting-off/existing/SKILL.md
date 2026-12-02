@@ -12,7 +12,7 @@ Arguments: $ARGUMENTS
 Files named below live in this repository, [factory-skill](https://github.com/Astro-Reza/factory-skill). Find each one in this order and use the first that exists:
 
 1. In Claude Code: `${CLAUDE_PLUGIN_ROOT}/<path>`.
-2. Two folders above this `SKILL.md`: `../../<path>`.
+2. Three folders above this `SKILL.md`: `../../../<path>`.
 3. Online: `https://raw.githubusercontent.com/Astro-Reza/factory-skill/main/<path>`.
 
 1. Read `prompts/for-existing-code.md`.

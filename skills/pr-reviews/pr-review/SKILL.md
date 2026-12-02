@@ -11,10 +11,10 @@ Arguments: $ARGUMENTS
 Files named below live in this repository, [factory-skill](https://github.com/Astro-Reza/factory-skill). Find each one in this order and use the first that exists:
 
 1. In Claude Code: `${CLAUDE_PLUGIN_ROOT}/<path>`.
-2. Two folders above this `SKILL.md`: `../../<path>`.
+2. Three folders above this `SKILL.md`: `../../../<path>`.
 3. Online: `https://raw.githubusercontent.com/Astro-Reza/factory-skill/main/<path>`.
 
-1. Read `skills/2d-pr-review/SKILL.md`. Its templates are in `skills/2d-pr-review/templates/`.
+1. Read `skills/pr-reviews/2d-pr-review/SKILL.md`. Its templates are in `skills/pr-reviews/2d-pr-review/templates/`.
 2. Choose the mode:
 
 | Arguments | Mode |

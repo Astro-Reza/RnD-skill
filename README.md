@@ -14,7 +14,7 @@ Tell your agent one line:
 Install this skill: https://github.com/Astro-Reza/factory-skill
 ```
 
-The agent should run the `install` skill: read [skills/install/SKILL.md](skills/install/SKILL.md) from your checkout, or from `https://raw.githubusercontent.com/Astro-Reza/factory-skill/main/skills/install/SKILL.md` if nothing is installed yet. That skill copies the toolkit into the right skills folder, verifies each `SKILL.md`, and points you to `/help`.
+The agent should run the `install` skill: read [skills/install/SKILL.md](skills/install/SKILL.md) from your checkout, or `https://raw.githubusercontent.com/Astro-Reza/factory-skill/main/skills/install/SKILL.md` if nothing is installed yet. Install copies each leaf skill by **skill name** (`initial`, `pr-review`, `winning-product`, …), verifies each `SKILL.md`, and points you to `/help`.
 
 | You use | After install, run |
 | --- | --- |
@@ -28,12 +28,14 @@ Optional arguments for the agent: `global` (all projects), `project` (this repo 
 ```bash
 git clone --depth 1 https://github.com/Astro-Reza/factory-skill.git /tmp/factory-skill
 mkdir -p ~/.cursor/skills
-cp -R /tmp/factory-skill/skills/* ~/.cursor/skills/
+S=/tmp/factory-skill/skills
+cp -R "$S/help" "$S/install" "$S/onboard" ~/.cursor/skills/
+cp -R "$S/starting-off/"* "$S/pr-reviews/"* "$S/product-designs/"* ~/.cursor/skills/
 ```
 
 Then type `/help` in Agent chat.
 
-If your agent does not support skills, paste a prompt from `prompts/` by hand, as in [Use the prompts by hand](#use-the-prompts-by-hand).
+Skills read prompts from the repository. Nested skills look three folders above their `SKILL.md`, then fall back to raw GitHub. Without skills, paste from [Use the prompts by hand](#use-the-prompts-by-hand).
 
 ## Skills
 
@@ -46,7 +48,7 @@ If your agent does not support skills, paste a prompt from `prompts/` by hand, a
 | `pr-review` | `/factory-reza:pr-review [pr-number \| setup]` | You want a pull request reviewed, or the review job added to CI | Runs the PR review step skill by hand, or sets up the review job in the pipeline |
 | `winning-product` | `/factory-reza:winning-product [document] [continuity\|scaling\|usp\|intersection\|full]` | You need to decide which R&D idea, prototype or product line is worth scaling next | Turns a PRD, paper, deck or live product into a scored report: winning points, one USP, hard vs cosmetic interdisciplinary joins, and continuity/scaling grades you can reuse across projects |
 | `frontend-review` | `/factory-reza:frontend-review [path] [layout\|type\|optical\|color\|motion\|full] [review\|apply]` | A page or component looks slightly off, or you want front-end polish that follows math instead of taste | Reviews UI against spacing, radius, type, OKLCH color, contrast, hit-target and motion contracts, then can apply approved fixes |
-| `install` | `/factory-reza:install [repo-url] [cursor\|claude\|all] [global\|project\|full]` | You pasted a factory-skill link or said install this skill | Copies skills into Cursor or documents Claude Code plugin install, verifies, then routes to `help` |
+| `install` | `/factory-reza:install [repo-url] [cursor\|claude\|all] [global\|project\|full]` | You pasted a factory-skill link or said install this skill | Installs leaf skills into Cursor or documents Claude Code plugin install, verifies, then routes to `help` |
 | `help` | `/factory-reza:help` | You are not sure which skill to use | Lists the skills and recommends one for the current folder |
 
 Agents other than Claude Code call skills their own way, by the name in the first column. In Claude Code the PR review step skill also loads as `/factory-reza:2d-pr-review`.
@@ -55,7 +57,7 @@ Agents other than Claude Code call skills their own way, by the name in the firs
 
 Use `winning-product` when you want an evidence-based product critique that raises throughput without lowering the bar: which claims hold, which discipline joins are real, and whether the work can continue or scale. That covers R&D portfolio picks, industrial prototypes, and contest submissions alike.
 
-1. Install the toolkit (see [Install this skill](#install-this-skill)), or copy `skills/winning-product/` only if you need one skill.
+1. Install the toolkit (see [Install this skill](#install-this-skill)), or copy only `skills/product-designs/winning-product/` if you need that skill alone.
 2. Point the skill at a PRD, paper, deck, repo or live URL.
 3. Pass a focus if you only care about one cut: `usp`, `intersection`, `continuity`, `scaling`, or `full`.
 
@@ -194,8 +196,10 @@ In the author's setup, Claude implements and the author reviews with Antigravity
 | [REZA-Agentic_Software_Development_Steps.md](REZA-Agentic_Software_Development_Steps.md) | The end-to-end workflow |
 | [prompts/for-initial-build.md](prompts/for-initial-build.md) | Prompt for a new project from Figma |
 | [prompts/for-existing-code.md](prompts/for-existing-code.md) | Prompt for auditing and improving an existing repository |
-| `skills/<name>/` | Entry skills, which you call by name: `install`, `help`, `initial`, `existing`, `onboard`, `handover`, `pr-review`, `winning-product`, `frontend-review` |
-| [skills/2d-pr-review/](skills/2d-pr-review/SKILL.md) | Step skill for the AI review stage (Phase 2, step d), with templates to copy into a project |
+| `skills/pr-reviews/` | `pr-review`, [2d-pr-review](skills/pr-reviews/2d-pr-review/SKILL.md) (templates for CI AI review) |
+| `skills/starting-off/` | `initial`, `existing`, `handover` |
+| `skills/product-designs/` | `winning-product`, `frontend-review` |
+| `skills/help/`, `skills/install/`, `skills/onboard/` | Meta skills: pick a command, install the toolkit, onboard in a gated repo |
 | `.claude-plugin/` | Claude Code plugin manifest and marketplace file |
 | [AGENTS.md](AGENTS.md) | Rules for agents that edit this repository |
 
@@ -203,12 +207,16 @@ This repository holds only Markdown and templates. The gates it describes apply 
 
 ## Adding a skill
 
-Give each skill its own folder with a `SKILL.md` file. Name it by its type:
+Put each skill in a leaf folder named after the skill. Group leaf folders under a category when it helps scanning:
 
-| Type | Folder name | Example |
-| --- | --- | --- |
-| Step skill, tied to one workflow step | `<step>-<skill-name>`, where `<step>` is the phase and step | `2d-pr-review` |
-| Entry skill, called by name by the user | `<skill-name>` | `onboard` |
+| Category | Example leaf |
+| --- | --- |
+| `skills/pr-reviews/` | `2d-pr-review` |
+| `skills/starting-off/` | `initial` |
+| `skills/product-designs/` | `frontend-review` |
+| `skills/` (no category) | `help`, `install`, `onboard` |
+
+Step skills stay named `<step>-<skill-name>` inside the category that fits.
 
 Start `SKILL.md` with frontmatter. `name` must match the folder name:
 
