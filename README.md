@@ -51,6 +51,7 @@ If your agent does not support skills, paste a prompt from `prompts/` into it di
 | `handover` | `/factory-reza:handover [target-agent]` | You want a different agent to continue the work | Checks the repository works for any agent, adds the file the target agent reads, moves branch ownership and prints a brief to paste into the target agent |
 | `pr-review` | `/factory-reza:pr-review [pr-number \| setup]` | You want a pull request reviewed, or the review job added to CI | Runs the PR review step skill by hand, or sets up the review job in the pipeline |
 | `winning-product` | `/factory-reza:winning-product [document] [continuity\|scaling\|usp\|intersection\|full]` | You need to decide which R&D idea, prototype or product line is worth scaling next | Turns a PRD, paper, deck or live product into a scored report: winning points, one USP, hard vs cosmetic interdisciplinary joins, and continuity/scaling grades you can reuse across projects |
+| `frontend-review` | `/factory-reza:frontend-review [path] [layout\|type\|optical\|color\|motion\|full] [review\|apply]` | A page or component looks slightly off, or you want front-end polish that follows math instead of taste | Reviews UI against spacing, radius, type, OKLCH color, contrast, hit-target and motion contracts, then can apply approved fixes |
 | `help` | `/factory-reza:help` | You are not sure which skill to use | Lists the skills and recommends one for the current folder |
 
 Agents other than Claude Code call skills their own way, by the name in the first column. In Claude Code the PR review step skill also loads as `/factory-reza:2d-pr-review`.
@@ -72,6 +73,20 @@ Use `winning-product` when you want an evidence-based product critique that rais
 ```
 
 The report names the winning points, states one falsifiable USP, writes the discipline join as `A × B → output`, and grades continuity and scaling so you can see what survives the next engineering cycle. Reference patterns in the skill come from Shell Eco-marathon telemetry work, Orbit-Link techno-economic simulation, and TAPAK Mars EVA planning. Your product does not need to match them.
+
+### Review front-end math
+
+Use `frontend-review` when a UI is valid but feels slightly off, or when you want spacing, type, color and motion locked to numeric contracts instead of adjectives.
+
+```
+# Cursor
+/frontend-review src/components full review
+
+# Claude Code
+/factory-reza:frontend-review src/components full review
+```
+
+It returns a pass/fail scoreboard for concentric radii, the 4px/8px grid, type scale, OKLCH neutrals, contrast, Fitts targets and easing. Pass `apply` only after you approve the fixes.
 
 ### Typical order
 
@@ -184,7 +199,7 @@ In the author's setup, Claude implements and the author reviews with Antigravity
 | [REZA-Agentic_Software_Development_Steps.md](REZA-Agentic_Software_Development_Steps.md) | The end-to-end workflow |
 | [prompts/for-initial-build.md](prompts/for-initial-build.md) | Prompt for a new project from Figma |
 | [prompts/for-existing-code.md](prompts/for-existing-code.md) | Prompt for auditing and improving an existing repository |
-| `skills/<name>/` | Entry skills, which you call by name: `initial`, `existing`, `onboard`, `handover`, `pr-review`, `winning-product`, `help` |
+| `skills/<name>/` | Entry skills, which you call by name: `initial`, `existing`, `onboard`, `handover`, `pr-review`, `winning-product`, `frontend-review`, `help` |
 | [skills/2d-pr-review/](skills/2d-pr-review/SKILL.md) | Step skill for the AI review stage (Phase 2, step d), with templates to copy into a project |
 | `.claude-plugin/` | Claude Code plugin manifest and marketplace file |
 | [AGENTS.md](AGENTS.md) | Rules for agents that edit this repository |
