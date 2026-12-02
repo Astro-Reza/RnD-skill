@@ -1,4 +1,4 @@
-# factory-reza
+# Reza's RnD AI Skills
 
 Use this toolkit to ship more R&D and product work without dropping quality: gated agent builds for industrial-grade code, plus `winning-product` to score USP, interdisciplinary joins, continuity and scaling before you invest in the next cycle. The same analysis that hardens a contest pitch also decides which lab prototypes deserve a production path.
 
