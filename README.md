@@ -6,40 +6,34 @@ Prompts, a workflow and agent skills for building software with coding agents. A
 
 It works in Cursor, in Claude Code as a plugin with slash commands, and in any other coding agent that reads `SKILL.md` skills.
 
-## Quick start
+## Install this skill
 
-### Cursor
+Tell your agent one line:
 
-1. Clone this repository, or copy only the skill folders you need from `skills/`.
-2. Put each skill folder into `.cursor/skills/` in your project, or into `~/.cursor/skills/` for every project on this machine.
-3. Open Agent chat, type `/`, and pick a skill such as `help` or `winning-product`.
-
+```text
+Install this skill: https://github.com/Astro-Reza/factory-skill
 ```
-git clone https://github.com/Astro-Reza/factory-skill.git
+
+The agent should run the `install` skill: read [skills/install/SKILL.md](skills/install/SKILL.md) from your checkout, or from `https://raw.githubusercontent.com/Astro-Reza/factory-skill/main/skills/install/SKILL.md` if nothing is installed yet. That skill copies the toolkit into the right skills folder, verifies each `SKILL.md`, and points you to `/help`.
+
+| You use | After install, run |
+| --- | --- |
+| Cursor | `/help` in Agent chat (enable **Sync Skills for Cloud Agents** if you use Cloud Agents) |
+| Claude Code | `/plugin marketplace add Astro-Reza/factory-skill` then `/plugin install factory-reza@factory-skill`, then `/factory-reza:help` |
+
+Optional arguments for the agent: `global` (all projects), `project` (this repo only), or `full` (clone prompts beside skills). You can name one skill, for example `winning-product`, to install a subset.
+
+### Manual install (Cursor)
+
+```bash
+git clone --depth 1 https://github.com/Astro-Reza/factory-skill.git /tmp/factory-skill
 mkdir -p ~/.cursor/skills
-cp -R factory-skill/skills/winning-product ~/.cursor/skills/
+cp -R /tmp/factory-skill/skills/* ~/.cursor/skills/
 ```
 
-Then invoke `/winning-product` with a PRD, paper, deck, repo or product URL. Cursor also loads skills from `.agents/skills/` and, for compatibility, from `.claude/skills/`.
+Then type `/help` in Agent chat.
 
-### Claude Code
-
-Run these in a Claude Code session:
-
-```
-/plugin marketplace add Astro-Reza/factory-skill
-/plugin install factory-reza@factory-skill
-```
-
-Then run `/factory-reza:help`.
-
-### Other agents
-
-Copy or symlink each folder in `skills/` into the agent's skills folder. Check the agent's documentation for where that folder is.
-
-The skills read the prompts from this repository. They look two folders above their own `SKILL.md` first. If the prompts are not there, they fetch them from this public GitHub repository.
-
-If your agent does not support skills, paste a prompt from `prompts/` into it directly, as described in [Use the prompts by hand](#use-the-prompts-by-hand).
+If your agent does not support skills, paste a prompt from `prompts/` by hand, as in [Use the prompts by hand](#use-the-prompts-by-hand).
 
 ## Skills
 
@@ -52,6 +46,7 @@ If your agent does not support skills, paste a prompt from `prompts/` into it di
 | `pr-review` | `/factory-reza:pr-review [pr-number \| setup]` | You want a pull request reviewed, or the review job added to CI | Runs the PR review step skill by hand, or sets up the review job in the pipeline |
 | `winning-product` | `/factory-reza:winning-product [document] [continuity\|scaling\|usp\|intersection\|full]` | You need to decide which R&D idea, prototype or product line is worth scaling next | Turns a PRD, paper, deck or live product into a scored report: winning points, one USP, hard vs cosmetic interdisciplinary joins, and continuity/scaling grades you can reuse across projects |
 | `frontend-review` | `/factory-reza:frontend-review [path] [layout\|type\|optical\|color\|motion\|full] [review\|apply]` | A page or component looks slightly off, or you want front-end polish that follows math instead of taste | Reviews UI against spacing, radius, type, OKLCH color, contrast, hit-target and motion contracts, then can apply approved fixes |
+| `install` | `/factory-reza:install [repo-url] [cursor\|claude\|all] [global\|project\|full]` | You pasted a factory-skill link or said install this skill | Copies skills into Cursor or documents Claude Code plugin install, verifies, then routes to `help` |
 | `help` | `/factory-reza:help` | You are not sure which skill to use | Lists the skills and recommends one for the current folder |
 
 Agents other than Claude Code call skills their own way, by the name in the first column. In Claude Code the PR review step skill also loads as `/factory-reza:2d-pr-review`.
@@ -60,7 +55,7 @@ Agents other than Claude Code call skills their own way, by the name in the firs
 
 Use `winning-product` when you want an evidence-based product critique that raises throughput without lowering the bar: which claims hold, which discipline joins are real, and whether the work can continue or scale. That covers R&D portfolio picks, industrial prototypes, and contest submissions alike.
 
-1. Install the skills in Cursor or Claude Code (see [Quick start](#quick-start)), or copy `skills/winning-product/` into your agent.
+1. Install the toolkit (see [Install this skill](#install-this-skill)), or copy `skills/winning-product/` only if you need one skill.
 2. Point the skill at a PRD, paper, deck, repo or live URL.
 3. Pass a focus if you only care about one cut: `usp`, `intersection`, `continuity`, `scaling`, or `full`.
 
@@ -199,7 +194,7 @@ In the author's setup, Claude implements and the author reviews with Antigravity
 | [REZA-Agentic_Software_Development_Steps.md](REZA-Agentic_Software_Development_Steps.md) | The end-to-end workflow |
 | [prompts/for-initial-build.md](prompts/for-initial-build.md) | Prompt for a new project from Figma |
 | [prompts/for-existing-code.md](prompts/for-existing-code.md) | Prompt for auditing and improving an existing repository |
-| `skills/<name>/` | Entry skills, which you call by name: `initial`, `existing`, `onboard`, `handover`, `pr-review`, `winning-product`, `frontend-review`, `help` |
+| `skills/<name>/` | Entry skills, which you call by name: `install`, `help`, `initial`, `existing`, `onboard`, `handover`, `pr-review`, `winning-product`, `frontend-review` |
 | [skills/2d-pr-review/](skills/2d-pr-review/SKILL.md) | Step skill for the AI review stage (Phase 2, step d), with templates to copy into a project |
 | `.claude-plugin/` | Claude Code plugin manifest and marketplace file |
 | [AGENTS.md](AGENTS.md) | Rules for agents that edit this repository |
