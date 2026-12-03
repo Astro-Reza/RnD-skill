@@ -1,11 +1,11 @@
 ---
 name: install
-description: Install factory-reza skills from this repository into Cursor, Claude Code or another agent. Use when the user says install this skill, paste a shipyard GitHub URL, or wants the toolkit available before running other factory-reza commands.
+description: Install shipyard skills from this repository into Cursor, Claude Code or another agent. Use when the user says install this skill, paste a shipyard GitHub URL, or wants the toolkit available before running other shipyard commands.
 argument-hint: "[repo-url] [cursor|claude|all] [global|project|full] [skill-name ...]"
 disable-model-invocation: true
 ---
 
-# Install factory-reza
+# Install shipyard
 
 Arguments: $ARGUMENTS
 
@@ -78,7 +78,7 @@ Procedure:
 1. Obtain skill folders:
    - If already in a git checkout: copy each row in section 2 from **Repo path** to `<skills-dir>/<Install as>`.
    - Otherwise: clone shallow `git clone --depth 1 <repo-url> /tmp/shipyard-install` or download each skill folder from raw GitHub under the same paths.
-2. For `full` mode: clone into `<target>/.factory-reza/` or `~/.factory-reza/`, then symlink each leaf skill folder into the agent skills directory using **Install as** as the destination name.
+2. For `full` mode: clone into `<target>/.shipyard/` or `~/.shipyard/`, then symlink each leaf skill folder into the agent skills directory using **Install as** as the destination name.
 3. For `global` or `project` light mode: for each row in section 2, run `cp -R <Repo path> <skills-dir>/<Install as>`. Keep the whole `2d-pr-review` folder including `templates/`.
 4. Tell the user to enable **Sync Skills for Cloud Agents** in Cursor Settings → Agents if they use Cloud Agents with personal skills.
 
@@ -92,11 +92,11 @@ Do not copy folders by hand unless the user cannot use the plugin.
 
 ```
 /plugin marketplace add Astro-Reza/shipyard
-/plugin install factory-reza@shipyard
+/plugin install shipyard@shipyard
 ```
 
-2. Skills appear as `/factory-reza:<name>`.
-3. If marketplace install fails, copy skill folders into the plugin skills path the user's Claude Code documentation names, or run `global` Cursor procedure and tell the user to use skill names without the `factory-reza:` prefix.
+2. Skills appear as `/shipyard:<name>`.
+3. If marketplace install fails, copy skill folders into the plugin skills path the user's Claude Code documentation names, or run `global` Cursor procedure and tell the user to use skill names without the `shipyard:` prefix.
 
 ### 4.3 Other agents
 
@@ -125,7 +125,7 @@ Print this block to the user:
 1. **Installed:** list skill names and paths.
 2. **First command:**
    - Cursor: `/help` then follow its recommendation.
-   - Claude Code: `/factory-reza:help`
+   - Claude Code: `/shipyard:help`
 3. **Typical paths:**
    - New codebase from Figma → `initial`
    - Existing repo → `existing`
