@@ -1,6 +1,6 @@
 ---
 name: install
-description: Install factory-reza skills from this repository into Cursor, Claude Code or another agent. Use when the user says install this skill, paste a factory-skill GitHub URL, or wants the toolkit available before running other factory-reza commands.
+description: Install factory-reza skills from this repository into Cursor, Claude Code or another agent. Use when the user says install this skill, paste a shipyard GitHub URL, or wants the toolkit available before running other factory-reza commands.
 argument-hint: "[repo-url] [cursor|claude|all] [global|project|full] [skill-name ...]"
 disable-model-invocation: true
 ---
@@ -13,9 +13,9 @@ You are onboarding an agent and a human to this toolkit. Follow every step in or
 
 Canonical repository:
 
-- Repo URL: `https://github.com/Astro-Reza/factory-skill`
+- Repo URL: `https://github.com/Astro-Reza/shipyard`
 - Default branch: `main`
-- Raw base: `https://raw.githubusercontent.com/Astro-Reza/factory-skill/main`
+- Raw base: `https://raw.githubusercontent.com/Astro-Reza/shipyard/main`
 
 If you are not inside a checkout of this repo, load this file from the raw URL above before continuing.
 
@@ -23,7 +23,7 @@ If you are not inside a checkout of this repo, load this file from the raw URL a
 
 | Input | Source | Default |
 | --- | --- | --- |
-| Repository URL | Arguments or user message | `https://github.com/Astro-Reza/factory-skill` |
+| Repository URL | Arguments or user message | `https://github.com/Astro-Reza/shipyard` |
 | Agent surface | `cursor`, `claude` or `all` in arguments | Detect from context; if unknown, ask once |
 | Install scope | `global`, `project` or `full` in arguments | `global` for Cursor; for Claude Code use the plugin path |
 | Skill subset | Extra arguments after scope | All entry skills plus step skills the table below lists |
@@ -77,7 +77,7 @@ Procedure:
 
 1. Obtain skill folders:
    - If already in a git checkout: copy each row in section 2 from **Repo path** to `<skills-dir>/<Install as>`.
-   - Otherwise: clone shallow `git clone --depth 1 <repo-url> /tmp/factory-skill-install` or download each skill folder from raw GitHub under the same paths.
+   - Otherwise: clone shallow `git clone --depth 1 <repo-url> /tmp/shipyard-install` or download each skill folder from raw GitHub under the same paths.
 2. For `full` mode: clone into `<target>/.factory-reza/` or `~/.factory-reza/`, then symlink each leaf skill folder into the agent skills directory using **Install as** as the destination name.
 3. For `global` or `project` light mode: for each row in section 2, run `cp -R <Repo path> <skills-dir>/<Install as>`. Keep the whole `2d-pr-review` folder including `templates/`.
 4. Tell the user to enable **Sync Skills for Cloud Agents** in Cursor Settings → Agents if they use Cloud Agents with personal skills.
@@ -91,8 +91,8 @@ Do not copy folders by hand unless the user cannot use the plugin.
 1. Run:
 
 ```
-/plugin marketplace add Astro-Reza/factory-skill
-/plugin install factory-reza@factory-skill
+/plugin marketplace add Astro-Reza/shipyard
+/plugin install factory-reza@shipyard
 ```
 
 2. Skills appear as `/factory-reza:<name>`.
@@ -132,7 +132,7 @@ Print this block to the user:
    - Contest or R&D decision → `winning-product`
    - UI feels off → `frontend-review`
    - Agent joining a gated repo → `onboard` (in that product repo, not here)
-4. **Re-install:** user can say `install this skill https://github.com/Astro-Reza/factory-skill` again; overwrite or merge skill folders only.
+4. **Re-install:** user can say `install this skill https://github.com/Astro-Reza/shipyard` again; overwrite or merge skill folders only.
 
 Then run the `help` skill logic yourself: recommend exactly one skill for the user's current workspace (product code vs this toolkit repo).
 
