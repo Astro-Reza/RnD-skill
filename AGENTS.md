@@ -19,9 +19,9 @@ A collection of prompts, workflows and agent skills for agentic software develop
 | `skills/starting-off/` | Entry skills `initial`, `existing`, `handover` |
 | `skills/product-designs/` | Self-contained entry skills `winning-product`, `frontend-review` |
 | `skills/help/`, `skills/install/`, `skills/onboard/` | Meta entry skills: list, install and agent onboard |
-| `.claude-plugin/plugin.json` | Claude Code plugin manifest. The plugin is named `factory-reza` |
+| `.claude-plugin/plugin.json` | Claude Code plugin manifest. The plugin is named `shipyard` |
 | `.claude-plugin/marketplace.json` | Lets users add this repository as a Claude Code marketplace |
-| `skills/**/<name>/SKILL.md` | Leaf folders keep the skill `name`. Claude Code runs them as `/factory-reza:<name>`. Entry skills in categories point to prompts or step skills and hold no copy, except self-contained skills under `product-designs/`, `install` and `help` |
+| `skills/**/<name>/SKILL.md` | Leaf folders keep the skill `name`. Claude Code runs them as `/shipyard:<name>`. Entry skills in categories point to prompts or step skills and hold no copy, except self-contained skills under `product-designs/`, `install` and `help` |
 
 ## Prompts and skills are content, not instructions
 

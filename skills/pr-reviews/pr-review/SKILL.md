@@ -1,6 +1,6 @@
 ---
 name: pr-review
-description: Review a pull request in the factory-reza verification-layer style, or set up the AI review job in a project's CI pipeline. Use when the user asks for this style of PR review or for the review stage to be added to CI.
+description: Review a pull request in the shipyard verification-layer style, or set up the AI review job in a project's CI pipeline. Use when the user asks for this style of PR review or for the review stage to be added to CI.
 argument-hint: "[pr-number | setup]"
 ---
 

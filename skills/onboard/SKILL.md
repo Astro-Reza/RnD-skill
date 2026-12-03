@@ -1,10 +1,10 @@
 ---
 name: onboard
-description: Get a newly arrived coding agent up to speed on a codebase built with the factory-reza workflow. Indexes the code with CodeGraph, reads AGENTS.md and its rules map, confirms how each rule is enforced, runs every gate once, and reports what the agent owns before it writes any code. Use when an agent starts work in such a codebase for the first time, or after a handover.
+description: Get a newly arrived coding agent up to speed on a codebase built with the shipyard workflow. Indexes the code with CodeGraph, reads AGENTS.md and its rules map, confirms how each rule is enforced, runs every gate once, and reports what the agent owns before it writes any code. Use when an agent starts work in such a codebase for the first time, or after a handover.
 argument-hint: "[feature-folder or branch]"
 ---
 
-# Onboard to a factory-reza codebase
+# Onboard to a shipyard codebase
 
 Arguments: $ARGUMENTS
 

@@ -1,6 +1,6 @@
 ---
 name: existing
-description: Audit and improve the current repository with the factory-reza workflow. Runs the existing code prompt, starting with a read-only audit and a ranked plan. Use when the user wants an existing codebase brought under these rules.
+description: Audit and improve the current repository with the shipyard workflow. Runs the existing code prompt, starting with a read-only audit and a ranked plan. Use when the user wants an existing codebase brought under these rules.
 argument-hint: "[lite|full|professional] [focus area]"
 disable-model-invocation: true
 ---
