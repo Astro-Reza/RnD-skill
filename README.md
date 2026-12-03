@@ -11,24 +11,24 @@ It works in Cursor, in Claude Code as a plugin with slash commands, and in any o
 Tell your agent one line:
 
 ```text
-Install this skill: https://github.com/Astro-Reza/factory-skill
+Install this skill: https://github.com/Astro-Reza/shipyard
 ```
 
-The agent should run the `install` skill: read [skills/install/SKILL.md](skills/install/SKILL.md) from your checkout, or `https://raw.githubusercontent.com/Astro-Reza/factory-skill/main/skills/install/SKILL.md` if nothing is installed yet. Install copies each leaf skill by **skill name** (`initial`, `pr-review`, `winning-product`, …), verifies each `SKILL.md`, and points you to `/help`.
+The agent should run the `install` skill: read [skills/install/SKILL.md](skills/install/SKILL.md) from your checkout, or `https://raw.githubusercontent.com/Astro-Reza/shipyard/main/skills/install/SKILL.md` if nothing is installed yet. Install copies each leaf skill by **skill name** (`initial`, `pr-review`, `winning-product`, …), verifies each `SKILL.md`, and points you to `/help`.
 
 | You use | After install, run |
 | --- | --- |
 | Cursor | `/help` in Agent chat (enable **Sync Skills for Cloud Agents** if you use Cloud Agents) |
-| Claude Code | `/plugin marketplace add Astro-Reza/factory-skill` then `/plugin install factory-reza@factory-skill`, then `/factory-reza:help` |
+| Claude Code | `/plugin marketplace add Astro-Reza/shipyard` then `/plugin install factory-reza@shipyard`, then `/factory-reza:help` |
 
 Optional arguments for the agent: `global` (all projects), `project` (this repo only), or `full` (clone prompts beside skills). You can name one skill, for example `winning-product`, to install a subset.
 
 ### Manual install (Cursor)
 
 ```bash
-git clone --depth 1 https://github.com/Astro-Reza/factory-skill.git /tmp/factory-skill
+git clone --depth 1 https://github.com/Astro-Reza/shipyard.git /tmp/shipyard
 mkdir -p ~/.cursor/skills
-S=/tmp/factory-skill/skills
+S=/tmp/shipyard/skills
 cp -R "$S/help" "$S/install" "$S/onboard" ~/.cursor/skills/
 cp -R "$S/starting-off/"* "$S/pr-reviews/"* "$S/product-designs/"* ~/.cursor/skills/
 ```
@@ -48,7 +48,7 @@ Skills read prompts from the repository. Nested skills look three folders above 
 | `pr-review` | `/factory-reza:pr-review [pr-number \| setup]` | You want a pull request reviewed, or the review job added to CI | Runs the PR review step skill by hand, or sets up the review job in the pipeline |
 | `winning-product` | `/factory-reza:winning-product [document] [continuity\|scaling\|usp\|intersection\|full]` | You need to decide which R&D idea, prototype or product line is worth scaling next | Turns a PRD, paper, deck or live product into a scored report: winning points, one USP, hard vs cosmetic interdisciplinary joins, and continuity/scaling grades you can reuse across projects |
 | `frontend-review` | `/factory-reza:frontend-review [path] [layout\|type\|optical\|color\|motion\|full] [review\|apply]` | A page or component looks slightly off, or you want front-end polish that follows math instead of taste | Reviews UI against spacing, radius, type, OKLCH color, contrast, hit-target and motion contracts, then can apply approved fixes |
-| `install` | `/factory-reza:install [repo-url] [cursor\|claude\|all] [global\|project\|full]` | You pasted a factory-skill link or said install this skill | Installs leaf skills into Cursor or documents Claude Code plugin install, verifies, then routes to `help` |
+| `install` | `/factory-reza:install [repo-url] [cursor\|claude\|all] [global\|project\|full]` | You pasted a shipyard link or said install this skill | Installs leaf skills into Cursor or documents Claude Code plugin install, verifies, then routes to `help` |
 | `help` | `/factory-reza:help` | You are not sure which skill to use | Lists the skills and recommends one for the current folder |
 
 Agents other than Claude Code call skills their own way, by the name in the first column. In Claude Code the PR review step skill also loads as `/factory-reza:2d-pr-review`.
