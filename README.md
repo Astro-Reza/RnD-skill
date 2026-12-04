@@ -1,6 +1,11 @@
 # shipyard
 
-Use this toolkit to ship more R&D and product work without dropping quality: gated agent builds for industrial-grade code, plus `winning-product` to score USP, interdisciplinary joins, continuity and scaling before you invest in the next cycle. The same analysis that hardens a contest pitch also decides which lab prototypes deserve a production path.
+<div align="center">
+  <img width="300px" src="docs/img/shipyard.png"/>
+</div>
+
+
+Shipyard is a toolkit to ship more R&D and product work without dropping quality: gated agent builds for industrial-grade code, plus `winning-product` to score USP, interdisciplinary joins, continuity and scaling before you invest in the next cycle. The same analysis that hardens a contest pitch also decides which lab prototypes deserve a production path.
 
 Prompts, a workflow and agent skills for building software with coding agents. A project starts as a design in Figma and moves through concept design, a CI/CD pipeline and deployment. Agents write the code inside rules that machines enforce, and any agent can pick up the work where another left off.
 
@@ -103,40 +108,11 @@ For a repository that already exists, start with `existing` instead of `initial`
 
 ## Workflow
 
-The full workflow, with the output of every step, is in [Agentic Software Development Steps](REZA-Agentic_Software_Development_Steps.md).
+The full workflow, with the output of every step,
 
-```mermaid
-flowchart TD
-    F["Figma design"] --> I["initial skill"]
-    I --> D1
-
-    subgraph P1["1. Concept design: docs"]
-        D1["PRD"] --> D2["Structured Figma + DESIGN.md"] --> D3["SDD + TSD"]
-    end
-
-    D3 --> A["AGENTS.md + rules map"]
-
-    subgraph P2["2. Gated CI/CD pipeline"]
-        A --> B["Agent builds a feature on its own branch"]
-        B --> G1{"Static analysis gates"}
-        G1 -- pass --> G2{"Test gates"}
-        G2 -- pass --> G3{"AI review: pr-review"}
-        G3 -- pass --> M["Merge to protected main"]
-        G1 -- fail --> B
-        G2 -- fail --> B
-        G3 -- fail --> B
-    end
-
-    subgraph P3["3. Deployment"]
-        M --> S["Preview and staging + smoke tests"]
-        S --> R{"Release readiness"}
-        R -- pass --> PR["Production"]
-        R -- fail --> B
-        PR --> O["Observability, rollback, incident log"]
-    end
-
-    O -. "correction becomes a new gate" .-> A
-```
+<div align="center">
+  <img width="300px" src="docs/img/shipyardLoop.png"/>
+</div>
 
 | Phase | Goal | Main outputs |
 | --- | --- | --- |
